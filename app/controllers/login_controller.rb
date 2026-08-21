@@ -24,7 +24,7 @@ class LoginController < ApplicationController
 
   private
   def verify_login
-    logger.info "SESSION CONNECTED? #{session[:connected]}"
+    logger.debug "SESSION CONNECTED? #{session[:connected]}"
     redirect_to controller: :dashboard, action: :index if session[:connected] == true
   end
 
