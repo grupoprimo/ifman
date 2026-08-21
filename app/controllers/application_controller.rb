@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
   def connection_available?
     unless redis_connection
       session[:connected] = nil
-      logger.info "SESSION CONNECTED? #{session[:connected]}"
+      logger.debug "SESSION CONNECTED? #{session[:connected]}"
       flash[:error] = "Please, connect to redis"
       redirect_to controller: :login, action: :index
     end

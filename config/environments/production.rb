@@ -46,7 +46,9 @@ Rails.application.configure do
 
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
-  config.log_level = :error
+  # Allows tuning the log level via env var without a deploy (Datadog cost
+  # optimization initiative). Fallback stays :error, matching current behavior.
+  config.log_level = ENV.fetch("LOG_LEVEL", "error").to_sym
 
   # Prepend all log lines with the following tags.
   # config.log_tags = [ :subdomain, :uuid ]
