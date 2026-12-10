@@ -1,0 +1,9 @@
+/*
+ * Propshaft does not process require directives: every stylesheet is listed in the layout.
+ *
+ * Primary color previously set through materialize-sass ($primary-color: blue lighten-2).
+ */
+nav,
+.page-footer {
+  background-color: #64b5f6;
+}
