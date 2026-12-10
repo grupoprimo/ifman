@@ -79,6 +79,16 @@ class FeatureTest < RedisIntegrationTest
     assert_response :not_found
   end
 
+  test "search user finds names with dots" do
+    @redis.sadd(users_key("checkout"), %w[dave@example.com first.last])
+
+    get "/feature/checkout/user/dave@example.com"
+    assert_response :ok
+
+    get "/feature/checkout/user/first.last"
+    assert_response :ok
+  end
+
   test "destroy removes both keys" do
     @redis.set(percentage_key("checkout"), "10")
     @redis.sadd(users_key("checkout"), "u1")

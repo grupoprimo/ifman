@@ -16,7 +16,7 @@ Rails.application.routes.draw do
     delete '/:id/user/:user', :constraints => { user: /.+/ }, to: 'feature#delete_user', as: 'delete_user'
     get '/new', to: 'feature#new', as: 'new_feature'
     get '/:id', to: 'feature#show', as: 'feature'
-    get '/:id/user/:user', to: 'feature#search_user', as: 'search_user'
+    get '/:id/user/:user', :constraints => { user: /.+/ }, to: 'feature#search_user', as: 'search_user'
     get '/:id/search', to: 'feature#search', as: 'feature_search'
     get '/:id/list', to: 'feature#list', as: 'feature_list'
     get '/:id/report', to: 'feature#report', as: 'feature_report'
