@@ -1,8 +1,8 @@
 class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
 
-  # before_filter :redis_connection
-  before_filter :connection_available?
+  # before_action :redis_connection
+  before_action :connection_available?
 
   def redis_connection
     begin

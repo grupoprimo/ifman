@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
 
+  # Health check: 200 when the app boots, without touching Redis.
+  get 'up', to: 'rails/health#show', as: 'rails_health_check'
+
   root to: 'login#index'
 
   get '/login', to: 'login#index'

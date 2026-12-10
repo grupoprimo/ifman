@@ -13,7 +13,7 @@ class FeatureController < ApplicationController
 
   def report
     @users = list_users(params[:id])
-    render stream: true, layout: false, content_type: "application/text"
+    render layout: false, content_type: "application/text"
   end
 
   def search
@@ -64,9 +64,9 @@ class FeatureController < ApplicationController
   def search_user
     sismember = redis_connection.sismember("feature:#{params[:id]}:users", params[:user])
     if sismember
-      render nothing: true, status: 200
+      head :ok
     else
-      render nothing: true, status: 404
+      head :not_found
     end
   end
 

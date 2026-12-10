@@ -1,21 +1,24 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'rails', '4.2.7.1'
-gem 'materialize-sass'
-gem 'sass-rails', '~> 5.0'
-gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.1.0'
+ruby "~> 3.4.0"
 
-gem "sprockets", ">= 3.7.2"
+# Only the frameworks the app uses: no database, mailer, jobs or cable.
+gem "railties",    "~> 8.1.4", ">= 8.1.4.1"
+gem "actionpack",  "~> 8.1.4", ">= 8.1.4.1"
+gem "actionview",  "~> 8.1.4", ">= 8.1.4.1"
+gem "activemodel", "~> 8.1.4", ">= 8.1.4.1"
 
-gem 'jquery-rails'
-gem 'redis'
+gem "propshaft", "~> 1.3"
+gem "puma", ">= 8.0.2"
+
+# RESP2 client; redis 6.x defaults to RESP3 (HELLO 3), which needs Redis >= 6.
+gem "redis", "~> 5.4"
 
 group :development, :test do
-  gem 'byebug'
+  gem "debug", platforms: %i[mri], require: "debug/prelude"
+  gem "bundler-audit", require: false
 end
 
 group :development do
-  gem 'web-console', '~> 2.0'
-  gem 'spring'
+  gem "web-console"
 end
