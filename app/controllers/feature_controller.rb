@@ -12,8 +12,8 @@ class FeatureController < ApplicationController
   end
 
   def report
-    @users = list_users(params[:id])
-    render stream: true, layout: false, content_type: "application/text"
+    @users = redis_connection.sscan_each("feature:#{params[:id]}:users").to_a
+    render layout: false, content_type: "application/text"
   end
 
   def search
@@ -64,9 +64,9 @@ class FeatureController < ApplicationController
   def search_user
     sismember = redis_connection.sismember("feature:#{params[:id]}:users", params[:user])
     if sismember
-      render nothing: true, status: 200
+      head :ok
     else
-      render nothing: true, status: 404
+      head :not_found
     end
   end
 
@@ -75,14 +75,6 @@ class FeatureController < ApplicationController
     respond_to do |format|
       format.js {render inline: "location.reload();" }
     end
-  end
-
-  private
-
-  def list_users(feature, pointer = 0)
-     pointer, bunch = redis_connection.sscan("feature:#{feature}:users", pointer)
-     bunch = bunch + list_users(feature, pointer) unless pointer.to_i.zero?
-     bunch
   end
 
 end
