@@ -1,16 +1,40 @@
-version: '3'
 services:
   web:
-    volumes:
-      - .:/app
     build: .
     ports:
       - "3000:3000"
-  #   depends_on:
-  #     - redis
+    environment:
+      # Required: export SECRET_KEY_BASE=$(openssl rand -hex 64) before "docker compose up".
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-}
+    depends_on:
+      - redis
+      - redis-auth
 
-  # redis:
-  #   image: redis:alpine
-  #   command: redis-server --requirepass redis
-  #   ports:
-  #     - "6379:6379"
+  # Redis without password. Log in to the panel with "redis:6379".
+  redis:
+    image: redis:7-alpine
+
+  # Redis with password. Log in with "redis-auth:6379" and password "redis".
+  redis-auth:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "redis"]
+
+  # Test suite: docker compose run --rm test
+  test:
+    image: ruby:3.4.13-alpine3.25
+    profiles: ["test"]
+    working_dir: /app
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    environment:
+      REDIS_TEST_ADDRESS: redis:6379/15
+      REDIS_TEST_AUTH_ADDRESS: redis-auth:6379/15
+      REDIS_TEST_AUTH_PASSWORD: redis
+    command: sh -c "apk add --no-cache build-base yaml-dev tzdata > /dev/null && bundle install --quiet && bin/rails test"
+    depends_on:
+      - redis
+      - redis-auth
+
+volumes:
+  bundle:
