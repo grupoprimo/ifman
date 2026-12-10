@@ -12,7 +12,7 @@ class FeatureController < ApplicationController
   end
 
   def report
-    @users = list_users(params[:id])
+    @users = redis_connection.sscan_each("feature:#{params[:id]}:users").to_a
     render layout: false, content_type: "application/text"
   end
 
@@ -75,14 +75,6 @@ class FeatureController < ApplicationController
     respond_to do |format|
       format.js {render inline: "location.reload();" }
     end
-  end
-
-  private
-
-  def list_users(feature, pointer = 0)
-     pointer, bunch = redis_connection.sscan("feature:#{feature}:users", pointer)
-     bunch = bunch + list_users(feature, pointer) unless pointer.to_i.zero?
-     bunch
   end
 
 end
