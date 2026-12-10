@@ -3,6 +3,12 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # There is no key in the repository: production only boots with SECRET_KEY_BASE in the
+  # environment. SECRET_KEY_BASE_DUMMY is only for `assets:precompile` during the image build.
+  if ENV["SECRET_KEY_BASE"].blank? && ENV["SECRET_KEY_BASE_DUMMY"].blank?
+    raise "SECRET_KEY_BASE is not set. Generate one with `openssl rand -hex 64`."
+  end
+
   # Code is not reloaded between requests.
   config.enable_reloading = false
 
