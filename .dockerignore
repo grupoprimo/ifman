@@ -1,0 +1,12 @@
+# Keep the build context small and free of local state.
+.git
+.github
+.bundle
+.env*
+log/*
+tmp/*
+public/assets
+docker-compose.yml
+Dockerfile
+*.md
+test
